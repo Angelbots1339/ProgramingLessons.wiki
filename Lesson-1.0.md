@@ -20,7 +20,7 @@ The [TalonFX](https://api.ctr-electronics.com/phoenix6/release/java/com/ctre/pho
 ### Task
 Create and initialize a TalonFX object with the device id 6 on the [[roboRIO]]'s [[CAN bus]] 
 and return the motor in the `getTalonFX1ForTest()` method
-```
+```java
 @Override
   public TalonFX getTalonFXForTest() {
     return ADD MOTOR HERE;
@@ -30,16 +30,16 @@ and return the motor in the `getTalonFX1ForTest()` method
 ### Test
 [[How to run tests]]
 Expected result
+
 ![[Pasted image 20230808114436.png]]
 
 ### Tips
 
-
 <details>
-  <summary><h3 ```xml
-style="display:inline"
-```>Solution</h3></summary>
-``` 
+  <summary>Solution</summary>
+  
+  ```java
+
 public TalonFX motor1 = new TalonFX(6);    
 @Override
 public TalonFX getTalonFXForTest() {
@@ -60,7 +60,7 @@ CTRE devices objects have a `getConfigurator()` method that returns a device-spe
 
 ##### Applying Configs
 Configs can be applied to a device by calling `apply()` on the `Configurator` with a `Configuration` object.
-```
+```java
 TalonFXConfigurator talonFXConfigurator = motor1.getConfigurator();
 TalonFXConfiguration talonFxConfigs = new TalonFXConfiguration();
 
@@ -85,13 +85,13 @@ Config the motor to turn clockwise when given a positive input, to restrict move
 ### Test
 [[How to run tests]]
 Expected result
+
 ![[Pasted image 20230808155512.png]]
 
 <details>
-  <summary><h3 ```xml
-style="display:inline"
-```>Solution</h3></summary>
-```
+  <summary>Solution</summary>
+  
+  ```java
 public Drive() {
 	TalonFXConfiguration talonFXConfiguration = new TalonFXConfiguration()
 	TalonFXConfigurator talonFXConfigurator = motor1.getConfigurator();
@@ -103,8 +103,10 @@ public Drive() {
 	talonFXConfiguration.CurrentLimits.SupplyCurrentLimit = 25;
 	talonFXConfiguration.CurrentLimits.SupplyCurrentThreshold = 40;
 	talonFXConfiguration.CurrentLimits.SupplyTimeThreshold = 0.1;
-	talonFXConfigurator.apply(talonFXConfiguration);}
+	talonFXConfigurator.apply(talonFXConfiguration);
+}
 ```
+  
 </details>
 
 ## Part 1.3: Control
@@ -117,14 +119,14 @@ Apart from the base level control stated above control methods are separated in 
 
 ##### Applying a control request
 Control takes the for of child class of the abstract class `ControlRequest` the open loop class include `DutyCycleOut` and `VoltageOut`. And can me set using the `setControl` method
-```
+```java
 // Command motor1 to 100% of duty cycle
 motor1.setControl(new DutyCycleOut(1.0));
 ```
 
 ##### Simulation 
 In a case like this where the lessons are preformed without hardware where simulation can be used instead. In this case the following code can be added after the pervious lessons code in the constructor of the drive system. Replace motor1 with the name of your motor
-```
+```java
 TalonFXSimState motor1SimState = motor1.getSimState();
 motor1SimState.setSupplyVoltage(12);
 ```
@@ -136,7 +138,9 @@ In this case the function `runMotor(double percentOutput)` supply's the direct d
 ### Task
 Have the motor run a voltage control request based on axis 0 on the joystick on port 0 with a max of 6 and a min of -6 volts. And check to make sure the motor responds correctly by graphing the output of the motor in simulation.  
 [[How to Graph In Simulation]]
-Should look like this![[Pasted image 20230809134649.png]]
+Should look like this
+
+[[Pasted image 20230809134649.png]]
 A: Pressing d key down
 B: Pressing no key 
 C: pressing a key down 
@@ -150,7 +154,7 @@ It is the current limiting at work set in part 1.2
 ### Tips
 - Remember the units and bounds for the output you get from  `runMotor(double percentOutput)` and the input you need for `VoltageOut`
 - Make sure to place the code  
-```
+```java
 runMotor(double percentOutput){
 	//HERE
 }
@@ -159,19 +163,20 @@ runMotor(double percentOutput){
 ### Test
 [[How to run tests]]
 Expected result
-![[Pasted image 20230809140502.png]]
+
+[[Pasted image 20230809140502.png]]
 
 <details>
-  <summary><h3 ```xml
-style="display:inline"
-```>Solution</h3></summary>
-```
+  <summary>Solution</summary>
+  
+  ```java
 @Override
 public void runMotor(double percentOutput) {
 	motor1.setControl(new VoltageOut(percentOutput * 6));    
 }
 ```
 </details>
+
 ## Part 1.4 Signals
 ***
 ### Info
@@ -185,11 +190,11 @@ The `StatusSignal` [Java](https://api.ctr-electronics.com/phoenix6/release/jav
 
 The device object provides getters for all available signals. Each getter returns a `StatusSignal` that is typed appropriately for the signal. (aka for talonfx `getPosition`, `getFault_SupplyCurrLimit` )
 
-```
+```java
 StatusSignal supplyVoltageSignal = m_device.getSupplyVoltage();
 ```
 The value of the signal can be retrieved from the `StatusSignal` by calling `getValue()`.
-```
+```java
 double supplyVoltage = supplyVoltageSignal.getValue();
 ```
 
