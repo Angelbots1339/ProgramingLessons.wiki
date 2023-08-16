@@ -1,1 +1,2 @@
-[[Lesson 1.0]]
+# Lessons
+## [[Lesson 1.0]]
