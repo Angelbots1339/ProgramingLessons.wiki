@@ -2,8 +2,7 @@
 1. Go to exstension page 
 2. Search for Test Runner 
 3. Install Test Runner for java 
-
-![[Pasted image 20230809174127.png]]
+[[Pasted image 20230809174127.png]]
 
 ## Using Test Runner
 1. Open Testing page 
