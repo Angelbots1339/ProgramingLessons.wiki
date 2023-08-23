@@ -13,50 +13,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lesson1/Lesson 1.0.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "804d64fcae875561",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Lesson1/Lesson 1.0.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "19f78191333cb322",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Lesson1/Lesson 1.0.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "37f4c951d023e4f4",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Lesson1/Lesson 1.0.md",
+                "file": "Lesson-1.0.md",
                 "mode": "source",
                 "source": false
               }
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -122,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Lesson1/Lesson 1.0.md",
+                "file": "Lesson-1.0.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -139,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Lesson1/Lesson 1.0.md",
+                "file": "Lesson-1.0.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -162,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Lesson1/Lesson 1.0.md"
+                "file": "Lesson-1.0.md"
               }
             }
           }
@@ -182,26 +145,30 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "19f78191333cb322",
+  "active": "a99de6dcc27b559a",
   "lastOpenFiles": [
+    "How-to-run-tests.md",
+    "Lesson-1.0.md",
+    "How To Use Lessons.md",
+    "How to run simulation.md",
+    "Home.md",
+    "How to Graph In Simulation.md",
+    "Untitled.canvas",
+    "_Sidebar.md",
+    "Definitions/Talon FX.md",
+    "Definitions/Simulation.md",
+    "Definitions/roboRIO.md",
+    "Definitions/CAN bus.md",
     "Pasted image 20230809140502.png",
     "Pasted image 20230809134649.png",
-    "How to Graph In Simulation.md",
     "Lesson1/Lesson 1.0.md",
-    "How to run simulation.md",
     "Pasted image 20230808155512.png",
     "Pasted image 20230808154248.png.md",
-    "Untitled.canvas",
     "Pasted image 20230808154248.png",
     "Pasted image 20230808114436.png",
-    "Definitions/CAN bus.md",
-    "Definitions/roboRIO.md",
     "How to run tests.md",
     "TalonFX.md",
-    "Definitions/Talon FX.md",
     "Part.md",
-    "How To Use Lessons.md",
-    "Definitions/Simulation.md",
     "Untitled",
     "Definitions",
     "Lesson1",

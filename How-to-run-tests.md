@@ -1,5 +1,5 @@
 ## Download [Test Runner For Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-test)
-1. Go to exstension page 
+1. Go to extension page 
 2. Search for Test Runner 
 3. Install Test Runner for java 
 [[Pasted image 20230809174127.png]]
