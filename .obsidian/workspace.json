@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lesson-1.0.md",
+                "file": "Lesson-2.0.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Lesson-1.0.md",
+                "file": "Lesson-2.0.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Lesson-1.0.md",
+                "file": "Lesson-2.0.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Lesson-1.0.md"
+                "file": "Lesson-2.0.md"
               }
             }
           }
@@ -147,8 +147,9 @@
   },
   "active": "a99de6dcc27b559a",
   "lastOpenFiles": [
-    "Lesson-2.0.md",
+    "_Sidebar.md",
     "Lesson-1.0.md",
+    "Lesson-2.0.md",
     "How to run tests.md",
     "How-to-run-tests.md",
     "How To Use Lessons.md",
@@ -160,7 +161,6 @@
     "Home.md",
     "How to Graph In Simulation.md",
     "Untitled.canvas",
-    "_Sidebar.md",
     "Definitions/Talon FX.md",
     "Definitions/Simulation.md",
     "Definitions/roboRIO.md",
