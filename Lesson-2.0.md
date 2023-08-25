@@ -1,6 +1,6 @@
 ## Overview
 ---
-In this lesson you will learn the basics of Command-Based Programming by creating and running simple autonomous routines. All the code will be done in the `Auto` and `AutoFactory` classes located at `src\main\java\frc\robot\command\s.
+In this lesson you will learn the basics of Command-Based Programming by creating and running simple autonomous routines. All the code will be done in the `Auto` and `AutoFactory` classes located at `src\main\java\frc\robot\commands\.
 
 #### Command Based
 Command-Based Programming is the design pattern we use to structure our robot code. It is based around two core abstractions: Subsystems, which you learned about in [[Lesson-1.0]], and Commands. [Read the WPI Docs to learn more](https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html).

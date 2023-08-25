@@ -11,9 +11,11 @@
             "id": "a99de6dcc27b559a",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Media/SubystemsAndCommands.png"
+                "file": "Lesson-2.0.md",
+                "mode": "source",
+                "source": false
               }
             }
           }
@@ -83,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Media/SubystemsAndCommands.png",
+                "file": "Lesson-2.0.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -100,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Media/SubystemsAndCommands.png",
+                "file": "Lesson-2.0.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -123,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Media/SubystemsAndCommands.png"
+                "file": "Lesson-2.0.md"
               }
             }
           }
@@ -145,8 +147,8 @@
   },
   "active": "a99de6dcc27b559a",
   "lastOpenFiles": [
+    "SubystemsAndCommands.png",
     "Lesson-2.0.md",
-    "Media/SubystemsAndCommands.png",
     "Media/SubsystemsAndCommands.png.md",
     "Media/subsystems-and-commands.drawio.svg",
     "_Sidebar.md",
