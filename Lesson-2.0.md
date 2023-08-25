@@ -5,15 +5,12 @@ In this lesson you will learn the basics of Command-Based Programming by creatin
 #### Command Based
 Command-Based Programming is the design pattern we use to structure our robot code. It is based around two core abstractions: Subsystems, which you learned about in [[Lesson-1.0]], and Commands. [Read the WPI Docs to learn more](https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html).
 
->[!info] **Commands**
-> **Commands** represent actions the robot can take. Commands run when scheduled, until they are interrupted or their end condition is met. See [Commands](https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html#commands) for more info.
+**Commands** represent actions the robot can take. Commands run when scheduled, until they are interrupted or their end condition is met. See [Commands](https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html#commands) for more info.
 
->[!info] Subsystems
 **Subsystems** represent independently-controlled collections of robot hardware (such as motor controllers, sensors, pneumatic actuators, etc.) that operate together. They allow for more organized and modular code. Subsystems back the resource-management system of command-based: **<ins>only one command can use a given subsystem at the same time</ins>**. 
 
 ![[subsystems-and-commands.drawio.svg]]
 
->[!info] Command Scheduler
 The **Command Scheduler** handles everything to do with running commands, such as starting, ending, and interrupting them. It ensures there are no conflicts, so that every subsystem is only running a single command at a time. 
 
 ## Table of Contents  

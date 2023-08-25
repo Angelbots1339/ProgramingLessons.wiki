@@ -162,7 +162,7 @@ A: Pressing d key down
 B: Pressing no key 
 C: pressing a key down 
 
->[!info] Bonus task
+##### Bonus task
 increase the moment of inertia to 0.2 to simulate a higher load on the motor. Try to think: why does the motor's voltage spike then settle out?
 
 <details>
