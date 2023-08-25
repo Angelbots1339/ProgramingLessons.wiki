@@ -11,7 +11,7 @@ Subsystems allow us to split the robot into smaller sections, which each contain
 4. [[Lesson-1.0#Part 1.4 Signals]]
 
 
-## Part 1.1: initialization 
+## Part 1.1: Initialization 
 ___
 ### Info
 To control motors using code, we utilize premade classes created by vendors to communicate with the motor. These deal with the low level [[CAN bus]] communication allowing us to focus on high level control commands (like moving the motor at a certain speed). For the [[Talon FX]] we will be using the a wrapper class from CTRE's [TalonFX](https://api.ctr-electronics.com/phoenix6/release/java/com/ctre/phoenixpro/hardware/TalonFX.html) API.
@@ -147,16 +147,11 @@ public void periodic(){
 ```
 [[How to run simulation]]
 
-##### Input
-
-
-
-
 ### Task
 
-The method `runMotor(double percentOutput)` is supposed to move the motor based on the input percentage. 
+The method `runMotor(double percentOutput)` is supposed to move the motor based on the input percentage. It will be fed a value from axis 0 on the joystick connected to port 0. The data will be in a range from -1 to 0. This should be the a and d key if you followed the [[How to run simulation]] guide.
 
-Complete the runMotor method, and use it to move the motor based on an input from axis 0 on the joystick connected to port 0. The raw joystick axis data will be in a range from -1 to 0. This should be the a and d key if you followed the [[How to run simulation]] guide. Make sure the possible output range of the motor is -6 to 6 volts, and check to make sure the motor responds correctly by graphing the output voltage of the motor in simulation.  
+Complete the runMotor method. Make sure the possible output range of the motor is -6 to 6 volts, and check to make sure the motor responds correctly by graphing the output voltage of the motor in simulation.  
 
 [[How to Graph In Simulation]]
 Should look like this:
@@ -167,7 +162,7 @@ A: Pressing d key down
 B: Pressing no key 
 C: pressing a key down 
 
-##### Bonus task
+>[!info] Bonus task
 increase the moment of inertia to 0.2 to simulate a higher load on the motor. Try to think: why does the motor's voltage spike then settle out?
 
 <details>
