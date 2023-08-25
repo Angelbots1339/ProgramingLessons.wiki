@@ -9,7 +9,7 @@ Command-Based Programming is the design pattern we use to structure our robot co
 
 **Subsystems** represent independently-controlled collections of robot hardware (such as motor controllers, sensors, pneumatic actuators, etc.) that operate together. They allow for more organized and modular code. Subsystems back the resource-management system of command-based: **<ins>only one command can use a given subsystem at the same time</ins>**. 
 
-![](subsystems-and-commands.drawio.svg)
+![](/Media/subsystems-and-commands.drawio.svg)
 
 The **Command Scheduler** handles everything to do with running commands, such as starting, ending, and interrupting them. It ensures there are no conflicts, so that every subsystem is only running a single command at a time. 
 
