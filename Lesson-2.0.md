@@ -90,7 +90,7 @@ Use the `Drive.drive()` method to move, and `Drive.getPos()` to get the current 
 [[How to run tests]]
 Expected result
 
-![[Lesson2_1Tests.png]]
+![[Lesson2_1TestsPleaseWork.png]]
 
 ### Tips
 
