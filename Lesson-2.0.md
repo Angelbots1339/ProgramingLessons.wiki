@@ -26,7 +26,7 @@ ___
 
 There are lots of convenience features and different ways to create and run commands. If you are curious, you can read the [WPI command based docs](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html).
 
-The first way of creating commands is having a separate file for each one. Take a look in `Auto.java` for an example. There are 4 default methods along with a constructor:
+The first way of creating commands is having a separate file for each one. Take a look in `Auto.java` for an example. There are 4 default methods:
 
 ```java
 // Called when the command is initially scheduled.
@@ -50,18 +50,47 @@ return false;
 }
 ```
 
+which are pretty self-explanatory. `Initialize` is called once when the command starts, `Execute` is called repeatedly, `End` is called when the command is ended, and `isFinished` can be used to end the command yourself when it's done with its goal. 
 
 
+In the constructor:
+```java
+private Drive drive; // Make local variable
 
+/** Creates a new Test. */
+
+public Auto(Drive drive) { // Pass in the subsystem from RobotContainer
+
+// Use addRequirements() here to declare subsystem dependencies.
+
+  
+
+this.drive = drive; // Set the local variable
+
+addRequirements(drive); // Tell command scheduler the requirements
+
+}
+```
+
+you notice that we are doing something with the `Drive` subsystem. 
+
+Every subsystem gets instanced in `RobotContainer`, and those instances must be passed around where they are needed. When a new `Auto` command is created, you must pass the instances of the subsystems that it requires, and then use `addRequirements`. This tells the Command Scheduler what subsystems a given command requires so it can resource manage correctly. In this case, the only subsystem that needs to be passed in is `Drive`.
+
+One apparent issue is that you can't access the subsystem anywhere outside of the constructor, like in the `execute()` method, where you need to. To get around this, you make a local variable, and then assign the instance to it. That's where you get to the confusing `this.drive = drive`.
+
+Now, that you can access the `Drive` subsystem inside all the command's methods, you can make the command do something.
 
 ### Task
 
+Make a simple auto that drives forward at 1m/s, and then stops the robot once it's moved 5 meters.
+
+Use the `Drive.drive()` method to move, and `Drive.getPos()` to get the current position. Keep in mind you are feeding it values for a tank drive (Forward and Turn Velocity).
 
 ### Test
 [[How to run tests]]
 Expected result
 
-![[Pasted image 20230808114436.png]]
+![[Lesson2_1Tests.png]]
 
 ### Tips
 
@@ -69,11 +98,29 @@ Expected result
   <summary>Solution</summary>
   
   ```java
-public TalonFX motor1 = new TalonFX(6);    
+// Called when the command is initially scheduled.
 @Override
-public TalonFX getTalonFXForTest() {
-	// TODO Auto-generated method stub
-	return motor1;
+public void initialize() {
+
+drive.drive(1);
+}
+
+// Called every time the scheduler runs while the command is scheduled.
+@Override
+public void execute() {}
+
+// Called once the command ends or is interrupted.
+@Override
+public void end(boolean interrupted) {
+
+drive.drive(0);
+}  
+
+// Returns true when the command should end.
+@Override
+public boolean isFinished() {
+
+return drive.getPos().getX() >= 5;
 }
 ```
 </details>

@@ -1,1 +1,1 @@
-CAN bus
+The CAN Bus is the most common method of communication between the [[roboRIO]] and the various electronics that may be on the robot. This usually includes motors, the PDH and PCM, but sometimes also sensors such as the Pigeon 2.0.
