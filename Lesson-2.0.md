@@ -14,8 +14,8 @@ Command-Based Programming is the design pattern we use to structure our robot co
 The **Command Scheduler** handles everything to do with running commands, such as starting, ending, and interrupting them. It ensures there are no conflicts, so that every subsystem is only running a single command at a time. 
 
 ## Table of Contents  
-1. [[Lesson-2.0#Part 2.1 initialization]]
-2. [[Lesson-2.0#Part 2.2 Configuration]]
+1. [[Lesson-2.0#Part 2.1 Creating a Command]]
+2. [[Lesson-2.0#Part 2.2 Inline Command]]
 3. [[Lesson-2.0#Part 2.3 Control]]
 4. [[Lesson-2.0#Part 2.4 Signals]]
 
@@ -84,15 +84,14 @@ Now, that you can access the `Drive` subsystem inside all the command's methods,
 
 Make a simple auto that drives forward at 1m/s, and then stops the robot once it's moved 5 meters.
 
-Use the `Drive.drive()` method to move, and `Drive.getPos()` to get the current position. Keep in mind you are feeding it values for a tank drive (Forward and Turn Velocity).
+### Tips
+Use the `Drive.drive()` method to move, and `Drive.getPos().getX()` to get the current X value of the robot's position. Keep in mind you are feeding it values for a tank drive (Forward and Turn Velocity).
 
 ### Test
 [[How to run tests]]
 Expected result
 
 ![[Lesson2_1TestsPleaseWork.png]]
-
-### Tips
 
 <details>
   <summary>Solution</summary>
@@ -126,53 +125,77 @@ return drive.getPos().getX() >= 5;
 </details>
 
 
-## Part 2.2: Configuration 
+## Part 2.2: Inline Commands 
 ***
 ### Info
 
-```java
-StartEndCommand myCommand = new StartEndCommand();
+Making an entire file for a command can be necessary when there's a lot of code, but for many smaller commands like the one you just wrote that do very little, there are better ways. 
 
-myCommand.withTimeout(5)
+**Inline Commands** can make code easier to read and much shorter to write. There are a few types, and you should [read more](https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html#included-command-types).
+
+As an example, the code from Lesson 2.1 can be shortened to a `StartEndCommand`. This type of inline command takes 2 methods and the required subsystems as parameters. It runs the first method when the command is scheduled, and the second one when the command is ended. Essentially the `initialize()` and `end()` methods inside your `Auto` command.
+
+```java
+StartEndCommand myCommand = new StartEndCommand(() -> {/*Code*/}, mySubsystem1.stopMotors(), mySubsystem1);
+```
+
+If you notice, we are using **Lambdas** in place of methods `() -> {}`. These are essentially inline methods, and are common in inline commands to keep them, well, inline. Any code you want to run goes in the curly braces `{}`, and if you only have one line of code to run, you can forgo the braces and semicolon `;`. You can also use **Method References** instead of Lambdas in certain places, so if you see `class::method` anywhere in the code, it's basically just a lambda. 
+
+The issue with the StartEndCommand, if you notice, is that it will never end on its own, and relies on being stopped by the command scheduler eventually. In this case, you want to stop the robot once it has moved 5 meters, so you need to add on some extra code. 
+
+This can be achieved through **Command Compositions**. In this example, we can use `.until()` to end the command once a condition is met (once again, we use Lambdas).
+
+```java
+myCommand.until(() -> /* Condition */)
 ```
 
 ### Task
 
-### Tips
+Use inline commands to make an auto that drives forward at a velocity of 2m/s until it reaches 10 meters, where it should stop. 
 
 ### Test
 [[How to run tests]]
 Expected result
 
-![[Pasted image 20230808155512.png]]
+![[Lesson2_2Tests.png]]
 
 <details>
   <summary>Solution</summary>
   
   ```java
-public Drive() {
-	TalonFXConfiguration talonFXConfiguration = new TalonFXConfiguration()
-	TalonFXConfigurator talonFXConfigurator = motor1.getConfigurator();
-	
-	talonFXConfiguration.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
-	
-	talonFXConfiguration.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-	talonFXConfiguration.CurrentLimits.SupplyCurrentLimitEnable = true
-	talonFXConfiguration.CurrentLimits.SupplyCurrentLimit = 25;
-	talonFXConfiguration.CurrentLimits.SupplyCurrentThreshold = 40;
-	talonFXConfiguration.CurrentLimits.SupplyTimeThreshold = 0.1;
-	talonFXConfigurator.apply(talonFXConfiguration);
+  
+
+/**
+* Return the auto command to run.
+* @return Command
+*/
+public static Command getAuto(Drive drive) {
+
+Command command = new StartEndCommand(
+() -> drive.drive(2),
+() -> drive.drive(0),
+drive).until(() -> drive.getPos().getX() >= 10);
+
+return command;
 }
 ```
   
 </details>
 
-## Part 2.3: Control
+## Part 2.3: Command Groups
 ***
 ### Info
 
+As you should know, autonomous routines can get a lot more complex than simply driving in a straight line. The easiest way to do this is break the auto into several commands, and run those commands one after another.
+
+**Sequential Command Groups** do exactly this. They allow you to string together several commands that run one after another. When the first command ends, the next will start, and so on to the end. In this case, you might drive forward, turn, and then drive forward again. 
+
+
+
 
 ### Task
+
+Create an auto that drives forward until it hits 3 meters on X, turns 90º, and then drives until it hits 3 meters on the Y. 
 
 ### Tips
 
