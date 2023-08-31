@@ -84,8 +84,10 @@ Now, that you can access the `Drive` subsystem inside all the command's methods,
 
 Make a simple auto that drives forward at 1m/s, and then stops the robot once it's moved 5 meters.
 
+Put your code in `Auto.java`.
+
 ### Tips
-Use the `Drive.drive()` method to move, and `Drive.getPos().getX()` to get the current X value of the robot's position. Keep in mind you are feeding it values for a tank drive (Forward and Turn Velocity).
+Use the `Drive.drive(double forwardVel)` method to move, and `Drive.getPos().getX()` to get the current X value of the robot's position. Keep in mind you are feeding it ***velocity*** values for a tank drive.
 
 ### Test
 [[How to run tests]]
@@ -101,7 +103,7 @@ Expected result
 @Override
 public void initialize() {
 
-drive.drive(1);
+	drive.drive(1);
 }
 
 // Called every time the scheduler runs while the command is scheduled.
@@ -112,14 +114,14 @@ public void execute() {}
 @Override
 public void end(boolean interrupted) {
 
-drive.drive(0);
+	drive.drive(0);
 }  
 
 // Returns true when the command should end.
 @Override
 public boolean isFinished() {
 
-return drive.getPos().getX() >= 5;
+	return drive.getPos().getX() >= 5;
 }
 ```
 </details>
@@ -151,7 +153,9 @@ myCommand.until(() -> /* Condition */)
 
 ### Task
 
-Use inline commands to make an auto that drives forward at a velocity of 2m/s until it reaches 10 meters, where it should stop. 
+Use inline commands to make an auto that drives forward at a velocity of 2m/s until it reaches 10 meters, where it should stop.
+
+Put your code in `AutoFactory.java` inside the `getSimpleInlineAuto` method. Create a command, and then make sure the method returns that command. 
 
 ### Test
 [[How to run tests]]
@@ -163,20 +167,14 @@ Expected result
   <summary>Solution</summary>
   
   ```java
-  
-
-/**
-* Return the auto command to run.
-* @return Command
-*/
 public static Command getAuto(Drive drive) {
 
-Command command = new StartEndCommand(
-() -> drive.drive(2),
-() -> drive.drive(0),
-drive).until(() -> drive.getPos().getX() >= 10);
+	Command command = new StartEndCommand(
+		() -> drive.drive(2),
+		() -> drive.drive(0),
+		drive).until(() -> drive.getPos().getX() >= 10);
 
-return command;
+	return command;
 }
 ```
   
@@ -188,31 +186,61 @@ return command;
 
 As you should know, autonomous routines can get a lot more complex than simply driving in a straight line. The easiest way to do this is break the auto into several commands, and run those commands one after another.
 
-**Sequential Command Groups** do exactly this. They allow you to string together several commands that run one after another. When the first command ends, the next will start, and so on to the end. In this case, you might drive forward, turn, and then drive forward again. 
+**Sequential Command Groups** do exactly this. They allow you to string together several commands that run one after another. When the first command ends, the next will start, and so on to the end. As an example, you can use this to deploy an intake and then start running it, or for placing an object that requires multiple steps. In this case, you might drive forward, turn, and then drive forward again. 
 
+**Parallel Command Groups** allow you to run two commands at the same time (in parallel, as the name suggests). There are 3 different types, and the difference between them is when the entire group ends. 
 
+- **Parallel**, the command group finishes only when all commands end. 
+- **Race**, the command group finishes when any command ends. All other commands in the group are then interrupted. 
+- **Deadline**, similar to race, but finishes when a specific command ends, and all others are interrupted.
 
 
 ### Task
 
-Create an auto that drives forward until it hits 3 meters on X, turns 90º, and then drives until it hits 3 meters on the Y. 
+Create an auto that drives forward until it hits 3 meters on X, turns 90º, and then drives and runs the intake until it hits 3 meters on the Y. 
+
+Put your code in `AutoFactory.java` inside the `getSequentialAuto` method. Create a command, and then make sure the method returns that command. 
 
 ### Tips
+
+- Use `Intake.runIntake(double speed)` to run the intake. 
+- Use `Drive.drive(double forwardVel, double turnVel)` to turn. Remember you are feeding the drive base a velocity. `forwardVel` is in meters per second, and `turnVel` is in degrees per second. 
+- Use `Drive.getPos().getRotation().getDegrees()` to get the current rotation of the robot. 
+- Turn with a positive velocity to get to 90 deg fastest.
 
 ### Test
 [[How to run tests]]
 Expected result
 
-![[Pasted image 20230809140502.png]]
+![[Lesson2_3Tests.png]]
 
 <details>
   <summary>Solution</summary>
   
   ```java
-@Override
-public void runMotor(double percentOutput) {
-	motor1.setControl(new VoltageOut(percentOutput * 6));    
-}
+public static Command getSequentialAuto(Drive drive, Intake intake) {
+
+        Command command = new SequentialCommandGroup(
+                new StartEndCommand(
+                        () -> drive.drive(0.5),
+                        () -> drive.drive(0),
+                        drive).until(() -> drive.getPos().getX() == 3),
+                new StartEndCommand(
+                        () -> drive.drive(0, 45),
+                        () -> drive.drive(0, 0),
+                        drive).until(() -> drive.getPos().getRotation().getDegrees() == 90),
+                new ParallelRaceGroup(
+                        new StartEndCommand(
+                                () -> drive.drive(0.5),
+                                () -> drive.drive(0),
+                                drive).until(() -> drive.getPos().getY() == 3),
+                        new StartEndCommand(
+                                () -> intake.runIntake(1),
+                                () -> intake.runIntake(0),
+                                intake)));
+
+        return command;
+    }
 ```
 </details>
 
