@@ -161,7 +161,7 @@ Put your code in `AutoFactory.java` inside the `getSimpleInlineAuto` method. Cre
 [[How to run tests]]
 Expected result
 
-![[Lesson2_2Tests.png]]
+![[Lesson2_2TestsPleaaseWork.png]]
 
 <details>
   <summary>Solution</summary>
@@ -188,6 +188,20 @@ As you should know, autonomous routines can get a lot more complex than simply d
 
 **Sequential Command Groups** do exactly this. They allow you to string together several commands that run one after another. When the first command ends, the next will start, and so on to the end. As an example, you can use this to deploy an intake and then start running it, or for placing an object that requires multiple steps. In this case, you might drive forward, turn, and then drive forward again. 
 
+```java
+// Commands will run in sequence
+Command command = new SequentialCommandGroup(
+                new StartEndCommand(
+                        () -> {},
+                        () -> {},
+                        mySubsystem1),
+                new StartEndCommand(
+                        () -> {},
+                        () -> {},
+                        mySubsystem1)
+                    );
+```
+
 **Parallel Command Groups** allow you to run two commands at the same time (in parallel, as the name suggests). There are 3 different types, and the difference between them is when the entire group ends. 
 
 - **Parallel**, the command group finishes only when all commands end. 
@@ -212,7 +226,7 @@ Put your code in `AutoFactory.java` inside the `getSequentialAuto` method. Creat
 [[How to run tests]]
 Expected result
 
-![[Lesson2_3Tests.png]]
+![[Lesson2_3TestsPleaseWork.png]]
 
 <details>
   <summary>Solution</summary>
