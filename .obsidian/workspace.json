@@ -11,9 +11,11 @@
             "id": "a99de6dcc27b559a",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Lesson2_3TestsPleaseWork.png"
+                "file": "Lesson-2.0.md",
+                "mode": "source",
+                "source": false
               }
             }
           }
@@ -83,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Lesson2_3TestsPleaseWork.png",
+                "file": "Lesson-2.0.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -100,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Lesson2_3TestsPleaseWork.png",
+                "file": "Lesson-2.0.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -123,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Lesson2_3TestsPleaseWork.png"
+                "file": "Lesson-2.0.md"
               }
             }
           }
@@ -143,11 +145,11 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "50557eb0086cb8c3",
+  "active": "a99de6dcc27b559a",
   "lastOpenFiles": [
+    "Lesson2_3TestsPleaseWork.png",
     "Lesson2_2TestsPleaaseWork.png",
     "Lesson-2.0.md",
-    "Lesson2_3TestsPleaseWork.png",
     "Lesson-1.0.md",
     "Lesson2_1Tests.png",
     "Home.md",

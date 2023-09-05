@@ -211,7 +211,7 @@ Command command = new SequentialCommandGroup(
 
 ### Task
 
-Create an auto that drives forward until it hits 3 meters on X, turns 90º, and then drives and runs the intake until it hits 3 meters on the Y. 
+Create an auto that drives forward until it hits 3 meters on X, turns 90º, and then drives and runs the intake at the same time until it hits 3 meters on the Y. 
 
 Put your code in `AutoFactory.java` inside the `getSequentialAuto` method. Create a command, and then make sure the method returns that command. 
 
@@ -221,6 +221,7 @@ Put your code in `AutoFactory.java` inside the `getSequentialAuto` method. Creat
 - Use `Drive.drive(double forwardVel, double turnVel)` to turn. Remember you are feeding the drive base a velocity. `forwardVel` is in meters per second, and `turnVel` is in degrees per second. 
 - Use `Drive.getPos().getRotation().getDegrees()` to get the current rotation of the robot. 
 - Turn with a positive velocity to get to 90 deg fastest.
+- You are supposed to use both Sequential and Parallel groups.
 
 ### Test
 [[How to run tests]]
@@ -257,42 +258,5 @@ public static Command getSequentialAuto(Drive drive, Intake intake) {
     }
 ```
 </details>
-
-## Part 2.4 Signals
-***
-### Info
-
-
-### Task
-
-### Tips
-
-
-### Test 
-[[How to run tests]]
-
-![[Pasted image 20230816131126.png]]
-
-<details>
-  <summary>Solution</summary>
-  
-  ```java
-StatusSignal<Double> velocity = motor1.getVelocity();
-StatusSignal<Double> position = motor1.getPosition();
-StatusSignal<Boolean> currentLimit = motor1.getFault_SupplyCurrLimit();
-@Override
-public void periodic() {
-	velocity.refresh();
-	position.refresh();
-	currentLimit.refresh();
-	
-	 SmartDashboard.putNumber("Velocity", velocity.getValue());
-	 SmartDashboard.putNumber("Position", position.getValue());SmartDashboard.putBoolean("Current Limit", currentLimit.getValue());
-	
-	//code from previous lessons
-  }
-```
-</details>
-
 
 Closing 
