@@ -1,4 +1,4 @@
-# Home [[Home]]
+#[[Home]]
 
 # Lessons
 ## [[Lesson 1.0]]
