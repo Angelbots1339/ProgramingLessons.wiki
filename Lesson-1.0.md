@@ -4,13 +4,6 @@ In this lesson you will learn the basics of a single motor system. How to initia
 #### Subsystems
 Subsystems allow us to split the robot into smaller sections, which each contain different motors and sensors. Like a drive base, a game object intake, a endgame climb device, etc. What's important is a subsystem should always only have to do one task with its motors. For example, a single subsystem should not contain both the intake and the shooter of a robot, as they will be run independently of each other.
 
-## Table of Contents  
-1. [[Lesson-1.0#Part 1.1 initialization]]
-2. [[Lesson-1.0#Part 1.2 Configuration]]
-3. [[Lesson-1.0#Part 1.3 Control]]
-4. [[Lesson-1.0#Part 1.4 Signals]]
-
-
 ## Part 1.1: Initialization 
 ___
 ### Info
@@ -247,7 +240,6 @@ Record and continually publish the following values to the smart dashboard netwo
 
 <details>
   <summary>Solution</summary>
-  
   ```java
 StatusSignal<Double> velocity = motor1.getVelocity();
 StatusSignal<Double> position = motor1.getPosition();
@@ -267,4 +259,4 @@ public void periodic() {
 </details>
 
 
-Closing 
+Go on to [[Lesson-2.0]].

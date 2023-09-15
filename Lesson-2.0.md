@@ -13,13 +13,6 @@ Command-Based Programming is the design pattern we use to structure our robot co
 
 The **Command Scheduler** handles everything to do with running commands, such as starting, ending, and interrupting them. It ensures there are no conflicts, so that every subsystem is only running a single command at a time. 
 
-## Table of Contents  
-1. [[Lesson-2.0#Part 2.1 Creating a Command]]
-2. [[Lesson-2.0#Part 2.2 Inline Command]]
-3. [[Lesson-2.0#Part 2.3 Control]]
-4. [[Lesson-2.0#Part 2.4 Signals]]
-
-
 ## Part 2.1: Creating a Command 
 ___
 ### Info
@@ -259,4 +252,4 @@ public static Command getSequentialAuto(Drive drive, Intake intake) {
 ```
 </details>
 
-Closing 
+Go on to [[Lesson-3.0]].

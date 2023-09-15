@@ -1,8 +1,8 @@
-1. Select the WPI logo 
+1. Select the WPI logo (Or press Ctrl-Shift-P)
 2. Look up and select Simulate Robot Code
 ![[Pasted image 20230809175640.png]]
 
-1. Select sim GUI
+1. Make sure sim GUI is selected
 2. Select OK
 ![[Pasted image 20230809175912.png]]
 
