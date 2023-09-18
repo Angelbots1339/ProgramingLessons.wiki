@@ -122,12 +122,12 @@ Realistically though, all you need to know is that **P** is the main driving for
 You will be controlling a simulated elevator. To view the simulation, follow the steps on [[How to run simulation]], and then once the Glass GUI is open, follow the steps on [[Displaying Mech2D In Sim]].
 
 
-Create and use an `ElevatorFeedForward` with the given values, then tune for your own Kg.
+Create and use an `PIDController` with the values from `Constants.java`, then tune for your own Kg and Kp.
 
 To use the values in `Constants.java`, it should already be imported, so you can just call `Constants.value` to get what you need.
 
 To tune for Kg: 
-- Call `setSpeedFromDashboard()` inside of `periodic()`. 
+- Make sure `isTestMode()` inside of `Elevator.java` returns true.
 - When you run the simulation and the Glass GUI opens up, inside the `NetworkTables` window look under `Transitory Tables > Shuffleboard > Elevator > ElevatorVolts`. 
 - You can click in this box and manually set the voltage sent to the elevator. Mess with this value until the elevator holds its exact position. 
 - Once you have the voltage for Kg, put it in `Constants.java` under `kElevatorkG`.
@@ -145,23 +145,26 @@ To tune for Kg:
 [[How to run tests]]
 Expected result
 
-![[Lesson2_2TestsPleaaseWork.png]]
+![[Lesson3_2Tests.png]]
 
 <details>
   <summary>Solution</summary>
   
   ```java
-public static Command getAuto(Drive drive) {
+   PIDController pid = new PIDController(Constants.kElevatorKp, Constants.kElevatorKi, Constants.kElevatorKd);
 
-	Command command = new StartEndCommand(
-		() -> drive.drive(2),
-		() -> drive.drive(0),
-		drive).until(() -> drive.getPos().getX() >= 10);
+  /**
+   * @param goal for the elevator in meters. The elevator's range is 0 to 1.25 meters.
+   */
+  @Override
+  public void reachGoal(double goal) {
 
-	return command;
-}
-```
+    pid.setSetpoint(goal);
+    setVolts(pid.calculate(elevatorSim.getPositionMeters()) + Constants.kElevatorkG);
+  }
   
+```
+  The best value I found for  Kg was 2.11 volts.
 </details>
 
 ## Part 3.3: Combining Open and Closed
