@@ -1,6 +1,6 @@
 ## Overview
 ---
-In this lesson you will learn how to control more advanced mechanisms, such as elevators and arms. The code will be written in various files, all found under `src\main\java\frc\robot\.
+In this lesson you will learn how to control more advanced mechanisms, such as elevators and arms. The code will be written in various files, all found under `src\main\java\frc\robot\`.
 
 
 ### Open Loop/Feedforward Control
@@ -115,30 +115,45 @@ The outputs from each term are then added together, producing the final output o
 
 Realistically though, all you need to know is that **P** is the main driving force of the loop, and really gets you most of the way to the setpoint. **I** is able to give the loop a kick if it gets stuck, and **D** helps if the setpoint is constantly changing, while also dampening oscillation.
 
+Keep in mind, if the mechanism is far enough away from its setpoint, it could try to feed the motor an astronomical voltage. You should always clamp the output of your PID loops, or in other words, limit the maximum voltage that can be given to the motor. 
 
 
 ### Task
 
-You will be controlling a simulated elevator. To view the simulation, follow the steps on [[How to run simulation]], and then once the Glass GUI is open, follow the steps on [[Displaying Mech2D In Sim]].
+**1. Complete both WPI's [Flywheel control tuning](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html) , and [Arm control tuning](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-vertical-arm.html) examples to better understand what the control loop values actually do.**
+
+![[Pasted image 20230919081927.png]]
+
+![[Pasted image 20230919081854.png]]
 
 
-Create and use an `PIDController` with the values from `Constants.java`, then tune for your own Kg and Kp.
+**2. Create and use an `PIDController` with the values from `Constants.java`, then tune for your own Kg and Kp. Make sure you clamp the output.**
 
-To use the values in `Constants.java`, it should already be imported, so you can just call `Constants.value` to get what you need.
 
-To tune for Kg: 
+
+>You will be controlling a simulated elevator. To view the simulation, follow the steps on [[How to run simulation]], and then once the Glass GUI is open, follow the steps on [[Displaying Mech2D In Sim]].
+
+>In this case, just take the PID output and add Kg to it to compensate for gravity. You won't do a full feedforward loop. 
+
+>To use the values in `Constants.java`, it should already be imported, so you can just call `Constants.value` to get what you need.
+
+
+**To tune for Kg:**
 - Make sure `isTestMode()` inside of `Elevator.java` returns true.
 - When you run the simulation and the Glass GUI opens up, inside the `NetworkTables` window look under `Transitory Tables > Shuffleboard > Elevator > ElevatorVolts`. 
 - You can click in this box and manually set the voltage sent to the elevator. Mess with this value until the elevator holds its exact position. 
 - Once you have the voltage for Kg, put it in `Constants.java` under `kElevatorkG`.
 
 
+**To test your solution**, make sure `isTestMode()` returns false, and then run the sim. You can then change the `Elevator Setpoint` value to test your pid loop. You can also graph the position and setpoint: [[How to Graph In Simulation]].
+
 ### Tips
 
 - **DO NOT FORGET TO ENABLE THE SIM ROBOT WHILE TESTING**. This will cause a headache later if you keep forgetting. 
 - Write your code inside of `subsystems/Elevator.java`
-- Use `setVolts()` to set the motor voltage.
+- Use the method `setVolts()` to set the motor voltage. 
 - When tuning Kg, make sure the elevator isn't at the very top, since that would make it seem like it's holding its place and be misleading.
+- Check the [WPI PID Controller Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html#constructing-a-pidcontroller) for the api.
  
 
 ### Test
@@ -167,13 +182,29 @@ Expected result
   The best value I found for  Kg was 2.11 volts.
 </details>
 
-## Part 3.3: Combining Open and Closed
+## Part 3.3: Motion Profiles
 ***
 ### Info
 
-You can actually combine Feedforward with Closed Loop control when you need. For example, on an elevator, you can run a Closed Loop on the position to get you most of the way there. The issue is that elevators are usually affected by gravity, and so your Closed Loop will not perform as good as you might hope, often oscillating and falling out of the setpoint. You can remedy this by adding a constant Feedforward value that will counteract gravity, and then just simply add that value to the output of the Closed Loop. 
+Using exclusively Feedforward control on an elevator isn't ideal, and as mentioned earlier, you need a Motion Profile to effectively use Feedforward control on the position of a mechanism.  
+
+The issue with exclusively PID control on an elevator is that elevators are usually affected by gravity, and so your Closed Loop will not perform as good as you might hope, often oscillating and falling out of the setpoint. You can remedy this by adding a constant Feedforward value that will counteract gravity, just like you just did in the previous lesson. This will work pretty well.
+
+You can combine Open Loop with Closed Loop control when needed to get the best of both. In general, the Feedforward control will get the mechanism most of the way there, and then the PID loop will compensate for any outside forces or small error. 
+
+### Motion Profiles
+
+>While feedforward and feedback control offer convenient ways to achieve a given setpoint, we are often still faced with the problem of generating setpoints for our mechanisms. While the naive approach of immediately commanding a mechanism to its desired state may work, it is often suboptimal. To improve the handling of our mechanisms, we often wish to command mechanisms to a sequence of setpoints that smoothly interpolate between its current state, and its desired goal state.
+
+With PID and Feedforward normally, you just go straight from the current position straight to the setpoint. **Motion Profiles** allow you to generate a bunch of setpoints and interpolate between them, leading to an overall smoother mechanism movement, which becomes important when you're moving fast. 
+
+The most common motion profile is **Trapezoidal**:
+![[Pasted image 20230921105922.png]]
+You can see the trapezoid namesake in blue.
+
 
 ### Task
+
 
 
 ### Tips
