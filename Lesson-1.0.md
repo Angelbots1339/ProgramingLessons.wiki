@@ -77,7 +77,7 @@ Expected result
 
 ![[Pasted image 20230808155512.png]]
 
->[!TIP] Tips
+>[!NOTE] Tips
 > - Change config params before applying them
 > - Place your code in the constructor of the subsystem
 
@@ -162,7 +162,7 @@ increase the moment of inertia to 0.2 to simulate a higher load on the motor. Tr
 It is the current limiting at work set in part 1.2 
 </details>
 
->[!TIP] Tips
+>[!NOTE] Tips
 >- Remember the units and bounds for the output you get from  `runMotor(double percentOutput)` and the input you need for `VoltageOut`
 >- Make sure to place the code in here:
 >```java
@@ -230,7 +230,7 @@ Record and continually publish the following values to the smart dashboard netwo
 - If the robot has tripped the supply current limit in its lifetime. Key: "CurrentLimit"
 
 
->[!TIP] Tips
+>[!NOTE] Tips
 >- Publish the values continually in the `perodic()` function
 >- Be careful with types
 
