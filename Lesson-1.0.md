@@ -28,8 +28,6 @@ Expected result
 
 ![[Pasted image 20230808114436.png]]
 
-### Tips
-
 <details>
   <summary>Solution</summary>
   
@@ -72,15 +70,16 @@ talonFXConfigurator.apply(motorConfigs);
 
 ### Task
 Config the motor to turn clockwise when given a positive input, to restrict movement when its not given an input, and to have a supply current limit of 25 amps, a threshold of 40, and a time threshold of 0.1.
-### Tips
-- Change config params before applying them
-- Place your code in the constructor of the subsystem
 
 ### Test
 [[How to run tests]]
 Expected result
 
 ![[Pasted image 20230808155512.png]]
+
+>[!tip] Tips
+> - Change config params before applying them
+> - Place your code in the constructor of the subsystem
 
 <details>
   <summary>Solution</summary>
@@ -163,14 +162,14 @@ increase the moment of inertia to 0.2 to simulate a higher load on the motor. Tr
 It is the current limiting at work set in part 1.2 
 </details>
 
-### Tips
-- Remember the units and bounds for the output you get from  `runMotor(double percentOutput)` and the input you need for `VoltageOut`
-- Make sure to place the code in here:
-```java
-runMotor(double percentOutput){
-	//HERE
-}
-```
+>[!tip] Tips
+>- Remember the units and bounds for the output you get from  `runMotor(double percentOutput)` and the input you need for `VoltageOut`
+>- Make sure to place the code in here:
+>```java
+>runMotor(double percentOutput){
+>	//HERE
+>}
+>```
 
 ### Test
 [[How to run tests]]
@@ -229,9 +228,11 @@ Record and continually publish the following values to the smart dashboard netwo
 - Velocity of the simulated motor in RPS. Key: "Velocity"
 - Total rotations of the simulated motor. Key: "Position"
 - If the robot has tripped the supply current limit in its lifetime. Key: "CurrentLimit"
-### Tips
-- Publish the values continually in the `perodic()` function
-- Be careful with types
+
+
+>[!tip] Tips
+>- Publish the values continually in the `perodic()` function
+>- Be careful with types
 
 ### Test 
 [[How to run tests]]

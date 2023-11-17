@@ -104,7 +104,7 @@ A PID loop is one of the most common Closed Loop control methods. Similar to Fee
 
 The letters in PID stand for the 3 steps the controller looks at:
 
-P - The **Proportional** term usually has the biggest impact. This step in the calculation takes the error, which is just the difference between the desired setpoint and current position, and multiplies it by the **P** constant. When the mechanism is far away it moves fast, and as it gets closer it slows down. 
+P - The **Proportional** term usually has the biggest impact. This step in the calculation takes the error, which is just the difference between the desired setpoint and current position, and multiplies it by the **P** constant. When the mechanism is far away it moves fast, and as it gets closer it slows down.
 
 I - The **Integral** term tries to drive the total accumulated error to zero, and outputs a value proportional to this buildup. In other words, if the mechanism gets stuck away from the setpoint, the I term will build up over time and then apply higher and higher voltage until it goes towards the setpoint. If you know calculus, it takes the integral of the error and then multiplies it by the **I** constant. 
 
@@ -123,29 +123,27 @@ Keep in mind, if the mechanism is far enough away from its setpoint, it could tr
 **1. Complete both WPI's [Flywheel control tuning](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html) , and [Arm control tuning](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-vertical-arm.html) examples to better understand what the control loop values actually do.**
 
 ![[Pasted image 20230919081927.png]]
-
 ![[Pasted image 20230919081854.png]]
 
 
-**2. Create and use an `PIDController` with the values from `Constants.java`, then tune for your own Kg and Kp. Make sure you clamp the output.**
-
+**2. Create and use an `PIDController` to control `Elevator1` with the values from `Constants.java`, then tune for your own Kg and Kp. Make sure you clamp the output.**
 
 
 >You will be controlling a simulated elevator. To view the simulation, follow the steps on [[How to run simulation]], and then once the Glass GUI is open, follow the steps on [[Displaying Mech2D In Sim]].
 
->In this case, just take the PID output and add Kg to it to compensate for gravity. You won't do a full feedforward loop. 
-
 >To use the values in `Constants.java`, it should already be imported, so you can just call `Constants.value` to get what you need.
+
+In this case, just take the PID output and add Kg to it to compensate for gravity. You won't do a full feedforward loop. 
 
 
 **To tune for Kg:**
-- Make sure `isTestMode()` inside of `Elevator.java` returns true.
+- Make sure `isTestMode()` inside of `Elevator1.java` returns true.
 - When you run the simulation and the Glass GUI opens up, inside the `NetworkTables` window look under `Transitory Tables > Shuffleboard > Elevator > ElevatorVolts`. 
 - You can click in this box and manually set the voltage sent to the elevator. Mess with this value until the elevator holds its exact position. 
 - Once you have the voltage for Kg, put it in `Constants.java` under `kElevatorkG`.
 
 
-**To test your solution**, make sure `isTestMode()` returns false, and then run the sim. You can then change the `Elevator Setpoint` value to test your pid loop. You can also graph the position and setpoint: [[How to Graph In Simulation]].
+**To test your solution**, make sure `isTestMode()` returns false, and then run the sim. You can then change the `Elevator Setpoint` value to test your pid loop. You can also graph the position and setpoint to get a better idea of how good your control loop actually is: [[How to Graph In Simulation]].
 
 ### Tips
 
@@ -175,7 +173,8 @@ Expected result
   public void reachGoal(double goal) {
 
     pid.setSetpoint(goal);
-    setVolts(pid.calculate(elevatorSim.getPositionMeters()) + Constants.kElevatorkG);
+     double pidOut = pid.calculate(elevatorSim.getPositionMeters()) + Constants.kElevator1kG;
+     setVolts(MathUtil.clamp(pidOut, -12, 12));
   }
   
 ```
@@ -186,9 +185,9 @@ Expected result
 ***
 ### Info
 
-Using exclusively Feedforward control on an elevator isn't ideal, and as mentioned earlier, you need a Motion Profile to effectively use Feedforward control on the position of a mechanism.  
+Using exclusively Feedforward control on an elevator isn't ideal, and as mentioned earlier, Motion Profiles can help make Feedforward work better for position, but most of the time you don't want to use exclusively Feedforward.
 
-The issue with exclusively PID control on an elevator is that elevators are usually affected by gravity, and so your Closed Loop will not perform as good as you might hope, often oscillating and falling out of the setpoint. You can remedy this by adding a constant Feedforward value that will counteract gravity, just like you just did in the previous lesson. This will work pretty well.
+The issue with exclusively PID control on an elevator is that elevators are usually affected by gravity, and so your Closed Loop will not perform as good as you might hope, often oscillating and falling out of the setpoint. This presents itself in a jerking motion as it tries to hold a steady position. You can remedy this by adding a constant Feedforward value that will counteract gravity, just like you just did in the previous lesson. This will work pretty well.
 
 You can combine Open Loop with Closed Loop control when needed to get the best of both. In general, the Feedforward control will get the mechanism most of the way there, and then the PID loop will compensate for any outside forces or small error. 
 
@@ -196,14 +195,22 @@ You can combine Open Loop with Closed Loop control when needed to get the best o
 
 >While feedforward and feedback control offer convenient ways to achieve a given setpoint, we are often still faced with the problem of generating setpoints for our mechanisms. While the naive approach of immediately commanding a mechanism to its desired state may work, it is often suboptimal. To improve the handling of our mechanisms, we often wish to command mechanisms to a sequence of setpoints that smoothly interpolate between its current state, and its desired goal state.
 
-With PID and Feedforward normally, you just go straight from the current position straight to the setpoint. **Motion Profiles** allow you to generate a bunch of setpoints and interpolate between them, leading to an overall smoother mechanism movement, which becomes important when you're moving fast. 
+With PID and Feedforward normally, you go from the current position straight to the setpoint. **Motion Profiles** allow you to generate a bunch of setpoints and interpolate between them, leading to an overall smoother mechanism movement, which becomes important when you're moving fast. 
 
 The most common motion profile is **Trapezoidal**:
 ![[Pasted image 20230921105922.png]]
 You can see the trapezoid namesake in blue.
 
+Motion Profiles build on top of PID and Feedforward; you can't use motion profiles on their own. You have to combine them with another method of control. The Motion Profile gives you setpoints, then you use PID and Feedforward to reach those setpoints. 
 
 ### Task
+
+Create and use a motion profile with PID and Feedforward to control the Arm.
+
+>You will be controlling a simulated arm. To view the simulation, follow the steps on [[How to run simulation]], and then once the Glass GUI is open, follow the steps on [[Displaying Mech2D In Sim]].
+
+>To use the values in `Constants.java`, it should already be imported, so you can just call `Constants.value` to get what you need.
+
 
 
 

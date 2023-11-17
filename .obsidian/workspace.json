@@ -25,7 +25,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Lesson-3.0.md",
+                "file": "Lesson-2.0.md",
                 "mode": "source",
                 "source": false
               }
@@ -98,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Lesson-3.0.md",
+                "file": "Lesson-2.0.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -115,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Lesson-3.0.md",
+                "file": "Lesson-2.0.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -138,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Lesson-3.0.md"
+                "file": "Lesson-2.0.md"
               }
             }
           }
@@ -160,23 +160,23 @@
   },
   "active": "3f1d6d4fff01eb30",
   "lastOpenFiles": [
+    "Lesson-1.0.md",
+    "Home.md",
     "Lesson-3.0.md",
-    "Pasted image 20230921105922.png",
+    "Lesson-2.0.md",
     "How to Graph In Simulation.md",
     "GraphInSim.png",
+    "Pasted image 20230921105922.png",
     "HowToGraphInSim.png",
     "Lesson2_1TestsPleaseWork.png",
     "Pasted image 20230919081927.png",
     "Pasted image 20230919081854.png",
-    "Lesson-2.0.md",
-    "Lesson-1.0.md",
     "Lesson3_2Tests.png",
     "Lesson3_2.png",
     "Lesson3_1Tests.png.sb-2448dedf-pYld9Y",
     "Lesson3_1Tests.png",
     "Screenshot 2023-09-14 at 6.32.19 PM.png",
     "How to run simulation.md",
-    "Home.md",
     "How.md",
     "_Sidebar.md",
     "Displaying Mech2D In Sim.md",
