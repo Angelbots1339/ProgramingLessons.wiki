@@ -58,13 +58,12 @@ To start tuning Kv:
 - Just change this Kv value and restart the sim until it gets close enough to the setpoint of 2500 RPM. 
 
 
-### Tips
-
-- **DO NOT FORGET TO ENABLE THE SIM ROBOT WHILE TESTING**. This will cause a headache later if you keep forgetting. 
-- Write your code inside of `subsystems/Flywheel.java`
-- Use `setVolts()` to set the motor voltage.
-- [Simple Motor Feedforward Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/feedforward.html#simplemotorfeedforward)
-- Call `feedforward.calculate(double desiredVelocity)` to get the voltage out from the controller.
+>[!TIP]
+>- **DO NOT FORGET TO ENABLE THE SIM ROBOT WHILE TESTING**. This will cause a headache later if you keep forgetting. 
+>- Write your code inside of `subsystems/Flywheel.java`
+>- Use `setVolts()` to set the motor voltage.
+>- [Simple Motor Feedforward Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/feedforward.html#simplemotorfeedforward)
+>- Call `feedforward.calculate(double desiredVelocity)` to get the voltage out from the controller.
 
 
 ### Test
@@ -145,13 +144,12 @@ In this case, just take the PID output and add Kg to it to compensate for gravit
 
 **To test your solution**, make sure `isTestMode()` returns false, and then run the sim. You can then change the `Elevator Setpoint` value to test your pid loop. You can also graph the position and setpoint to get a better idea of how good your control loop actually is: [[How to Graph In Simulation]].
 
-### Tips
-
-- **DO NOT FORGET TO ENABLE THE SIM ROBOT WHILE TESTING**. This will cause a headache later if you keep forgetting. 
-- Write your code inside of `subsystems/Elevator.java`
-- Use the method `setVolts()` to set the motor voltage. 
-- When tuning Kg, make sure the elevator isn't at the very top, since that would make it seem like it's holding its place and be misleading.
-- Check the [WPI PID Controller Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html#constructing-a-pidcontroller) for the api.
+>[!TIP]
+>- **DO NOT FORGET TO ENABLE THE SIM ROBOT WHILE TESTING**. This will cause a headache later if you keep forgetting. 
+>- Write your code inside of `subsystems/Elevator.java`
+>- Use the method `setVolts()` to set the motor voltage. 
+>- When tuning Kg, make sure the elevator isn't at the very top, since that would make it seem like it's holding its place and be misleading.
+>- Check the [WPI PID Controller Docs](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html#constructing-a-pidcontroller) for the api.
  
 
 ### Test

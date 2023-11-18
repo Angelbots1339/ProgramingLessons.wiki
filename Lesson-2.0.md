@@ -79,7 +79,7 @@ Make a simple auto that drives forward at 1m/s, and then stops the robot once it
 
 Put your code in `Auto.java`.
 
->[!tip] Tips
+>[!TIP]
 >Use the `Drive.drive(double forwardVel)` method to move, and `Drive.getPos().getX()` to get the current X value of the robot's position. Keep in mind you are feeding it ***velocity*** values for a tank drive.
 
 ### Test
@@ -208,7 +208,7 @@ Create an auto that drives forward until it hits 3 meters on X, turns 90º, and 
 
 Put your code in `AutoFactory.java` inside the `getSequentialAuto` method. Create a command, and then make sure the method returns that command. 
 
->[!tip] Tips
+>[!TIP]
 >- Use `Intake.runIntake(double speed)` to run the intake. 
 >- Use `Drive.drive(double forwardVel, double turnVel)` to turn. Remember you are feeding the drive base a velocity. `forwardVel` is in meters per second, and `turnVel` is in degrees per second. 
 >- Use `Drive.getPos().getRotation().getDegrees()` to get the current rotation of the robot. 
